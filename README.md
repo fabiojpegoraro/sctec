@@ -1,5 +1,12 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Technologies Used
+
+- NextJS
+- ReactJS
+- Redux Toolkit
+- Material UI 6
+
 ## Getting Started
 
 This project is a system for registering, editing, and deleting **empreendimentos**. Please, make sure you are into the root directory of the project (`gestao-de-empreendimentos`).
