@@ -16,37 +16,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { Empreendimento } from "@/types/empreendimento";
-
-const MUNICIPIOS_SC = [
-  "Florianópolis",
-  "Joinville",
-  "Blumenau",
-  "São José",
-  "Chapecó",
-  "Itajaí",
-  "Jaraguá do Sul",
-  "Criciúma",
-  "Palhoça",
-  "Brusque",
-  "Tubarão",
-  "São Bento do Sul",
-  "Caçador",
-  "Lages",
-  "Camboriú",
-  "Balneário Camboriú",
-  "Navegantes",
-  "Concórdia",
-  "Videira",
-  "Rio do Sul",
-];
-
-const SEGMENTOS = [
-  { value: "Tecnologia", label: "Tecnologia" },
-  { value: "Comercio", label: "Comércio" },
-  { value: "Industria", label: "Indústria" },
-  { value: "Servicos", label: "Serviços" },
-  { value: "Agronegocio", label: "Agronegócio" },
-];
+import { MUNICIPIOS_SC, SEGMENTOS } from "@/utils/constants";
 
 interface EmpreendimentoFormProps {
   initialData?: Empreendimento;
