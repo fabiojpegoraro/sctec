@@ -1,15 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gestão de Empreendimentos (Empreendimentos Management)
+
+## Solution Description
+
+This project is a web application designed for the management of `empreendimentos` (enterprises/projects). It provides a full CRUD (Create, Read, Update, Delete) interface that allows authorized users to register new enterprises, view the existing list, edit details, and remove them from the system. The application features a mocked backend using `json-server` for data persistence and authentication.
+
+The system implements Role-Based Access Control (RBAC):
+
+- **Admin Users** have full privileges to manage the entire lifecycle of an enterprise.
+- **Reader Users** have restricted access, allowing them only to view the list of enterprises without modifications.
+
+## System Access (Mocked Users)
+
+To access the application, you can use the following pre-configured users from `db.json`:
+
+1. **Administrator** (Can view, create, edit, and delete empreendimentos)
+   - **E-mail:** `admin@empreendimentos.com`
+   - **Password:** `admin123`
+
+2. **Reader** (Can only view the list of empreendimentos)
+   - **E-mail:** `reader@empreendimentos.com`
+   - **Password:** `reader123`
 
 ## Technologies Used
 
-- NextJS
-- ReactJS
-- Redux Toolkit
-- Material UI 6
+The project was built using a modern React stack:
+
+- **[Next.js](https://nextjs.org/)**: Framework for building the React application, utilizing the App Router architecture.
+- **[ReactJS](https://react.dev/)**: JavaScript library for building user interfaces.
+- **[Redux Toolkit](https://redux-toolkit.js.org/)**: For global state management, handling authentication state and the enterprise data flow.
+- **[Material UI 6 (MUI)](https://mui.com/)**: As the component library for building a responsive, consistent, and accessible user interface.
+- **[Zod](https://zod.dev/) & React Hook Form**: For form validation and state management in the creation and editing workflows.
+- **[Jest](https://jestjs.io/) & React Testing Library**: For integration and component testing.
+- **json-server**: For mocking the REST API and database.
+
+## General Project Structure
+
+```text
+gestao-de-empreendimentos/
+├── db/                       # Mocked database file (db.json) for json-server
+├── src/
+│   ├── app/                  # Next.js App Router pages and layouts
+│   │   ├── (app)/            # Authenticated application routes (empreendimentos, admin)
+│   │   └── (auth)/           # Authentication routes (login)
+│   ├── components/           # Shared, reusable React UI components
+│   ├── services/             # API communication layer (fetch calls to the mock server)
+│   ├── store/                # Redux store configuration and slices (auth, empreendimentos)
+│   ├── types/                # TypeScript interface definitions (Empreendimento, User)
+│   └── utils/                # Helper functions and utilities
+└── tests/                    # Configuration and setup for Jest testing
+```
 
 ## Getting Started
 
-This project is a system for registering, editing, and deleting **empreendimentos**. Please, make sure you are into the root directory of the project (`gestao-de-empreendimentos`).
+Please, make sure you are into the root directory of the project (`gestao-de-empreendimentos`).
 
 First, run the development server:
 
@@ -50,17 +93,3 @@ npm run test:watch    # run in watch mode (re-runs on file changes)
 npm run test:coverage # run with coverage report
 npx jest <filename>   # run a specific test file
 ```
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
