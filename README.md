@@ -93,3 +93,9 @@ npm run test:watch    # run in watch mode (re-runs on file changes)
 npm run test:coverage # run with coverage report
 npx jest <filename>   # run a specific test file
 ```
+
+## Project pitch
+
+There is a pitch of the project avaliable at youtube:
+
+https://youtu.be/GJAc31zJb40
